@@ -12,9 +12,17 @@ root.innerHTML=`<section class="card" style="max-width:440px;margin:7vh auto;pad
 </form>
 <form hidden id="reset"><label for="newpw">New password · 10+ characters</label><input type="password" id="newpw" required minlength="10" autocomplete="new-password" style="width:100%">
 <label for="confirm">Confirm password</label><input type="password" id="confirm" required minlength="10" autocomplete="new-password" style="width:100%"><p></p><button class="primary">Save password</button></form>
-<p role="status" id="notice">Connecting…</p></section>`
+<p role="status" id="notice">Connecting…</p>
+<a class="sel" href="/?demo=1" style="width:100%;justify-content:center">Try the demo, no account needed</a></section>`
 const el=id=>document.getElementById(id),msg=el('notice'),form=el('auth'),email=el('mail'),pw=el('pass'),remember=el('remember')
-try{
+async function openWorkspace(){
+ root.innerHTML=await (await fetch('/workspace.html')).text()
+ for(const name of ['app','studio','coach','sync','community','life']){
+  await new Promise((resolve,reject)=>{const script=document.createElement('script');script.onload=resolve;script.onerror=reject;script.src='/'+name+'.js';document.body.append(script)})
+ }
+}
+if(new URLSearchParams(location.search).has('demo'))await (await import('/demo.js')).startDemo(openWorkspace)
+else try{
  const config=await fetch('/api/state?config=1')
  if(!config.ok)throw Error()
  const {url,apikey}=await config.json()
@@ -51,10 +59,7 @@ try{
   const initial=await window.accountFetch('/api/state')
   if(!initial.ok){await client.auth.signOut({scope:'local'});msg.textContent='Unable to open your workspace. Please check your email confirmation and retry.';form.hidden=false;return}
   if(!storeUser.becoming){const {data}=await initial.json();storeUser.lastCloud=storeUser.becoming=JSON.stringify(data)}
-  root.innerHTML=await (await fetch('/workspace.html')).text()
-  for(const name of ['app','studio','coach','sync','community','life']){
-   await new Promise((resolve,reject)=>{const script=document.createElement('script');script.onload=resolve;script.onerror=reject;script.src='/'+name+'.js';document.body.append(script)})
-  }
+  await openWorkspace()
   const logout=document.createElement('button')
   logout.textContent='Sign out'
   logout.onclick=async()=>{await client.auth.signOut({scope:'local'});location.reload()}
