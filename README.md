@@ -1,6 +1,6 @@
 # Becoming
 
-[Open the live planner](https://becoming-janisha.vercel.app/)
+[Open the live planner](https://becoming-janisha.vercel.app/) or [try the demo without an account](https://becoming-janisha.vercel.app/?demo=1). The demo uses sample data held in memory, so nothing is saved and no account data is touched.
 
 A student planner that turns available time, energy and unfinished work into a manageable daily list. Choose the categories you care about, rename them and adjust the plan as your routine changes.
 

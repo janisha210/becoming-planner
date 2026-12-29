@@ -27,3 +27,8 @@ input:not([type=checkbox]),select,textarea{font-size:16px!important;min-height:4
 @media(max-width:1050px){#cloud{position:static}}
 .lifeTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 18px}.lifeTabs button{justify-content:center;padding:10px 3px;font-size:clamp(11px,2.9vw,14px)}.lifeDate{margin:16px 0}.lifeRow,.lifeField{display:grid!important;grid-template-columns:95px 1fr;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.lifeRow strong{color:var(--peach)}.lifeField{grid-template-columns:1fr 110px}.lifeField input{width:100%}dialog hr{border:0;border-top:1px solid var(--line);margin-top:20px}dialog h3{margin:14px 0}
 
+
+.demoBar{margin-left:224px;padding:8px 4vw;display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;justify-content:space-between;background:#ffcda8;color:#2a1b38}
+.demoBar a{color:#2a1b38;text-decoration:underline;min-height:44px;padding:6px 0}
+.demoBar a:hover{background:none;color:#2a1b38}
+@media(max-width:1050px){.demoBar{margin:0;padding:8px 20px}}
